@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UNCODED LUCKY · Game Book · @emak.loa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#06725b;--gd:#054f3f;--gl:#0a8c71;--gp:rgba(6,114,91,.09);--gp2:rgba(6,114,91,.15);
+  --p:#f373c5;--pd:#c44ea0;--pp:rgba(243,115,197,.10);
+  --y:#FFD93D;--yp:rgba(255,217,61,.15);
+  --r:#e74c3c;--rp:rgba(231,76,60,.08);
+  --cream:#F7F6F3;--white:#fff;
+  --ink:#181818;--gray:#6B6866;--muted:rgba(247,246,243,.55);
+  --bd:rgba(0,0,0,.08);--bdd:rgba(255,255,255,.10);
+  --dark:#0a1a14;--dark2:#111;
+  --hud:52px;--nav:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--dark);}
+body{font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);}
+
+/* ── NAME SCREEN ── */
+#name-screen{
+  position:fixed;inset:0;z-index:999;
+  background:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.p-name-screen{padding:32px 24px;max-width:400px;width:100%;text-align:center;}
+.ns-logo{font-family:"Bricolage Grotesque",sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;}
+.ns-logo span{color:var(--p);}
+.ns-subtitle{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:1px;margin:8px 0 20px;}
+.ns-hr{width:40px;height:2px;background:var(--g);margin:0 auto 20px;}
+.ns-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g);margin-bottom:16px;}
+.ns-hint{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:16px;line-height:1.6;}
+.ns-input{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:6px;padding:14px 16px;color:#fff;font-family:"DM Sans",sans-serif;font-size:16px;text-align:center;outline:none;transition:border-color .2s;}
+.ns-input:focus{border-color:var(--g);}
+.ns-warn{color:var(--p);font-size:12px;margin-top:8px;}
+.ns-btn{margin-top:14px;width:100%;background:var(--g);color:#fff;border:none;padding:15px;border-radius:6px;font-family:"DM Sans",sans-serif;font-size:15px;font-weight:600;cursor:pointer;letter-spacing:.3px;transition:background .2s;}
+.ns-btn:hover{background:var(--gl);}
+.ns-note{font-size:11px;color:rgba(255,255,255,.25);margin-top:14px;line-height:1.7;}
+
+/* ── HUD ── */
+#hud{position:fixed;top:0;left:0;right:0;height:var(--hud);background:rgba(10,26,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bdd);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+.hud-title{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:700;color:var(--g);letter-spacing:-.2px;}
+.hud-xp{font-size:11px;font-weight:700;color:var(--y);letter-spacing:.5px;}
+#hud-bar{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--g),var(--p));transition:width .6s ease;}
+
+/* ── GAMEBOOK WRAPPER ── */
+#gamebook{
+  position:fixed;
+  top:var(--hud);left:0;right:0;
+  height:calc(100% - var(--hud) - var(--nav));
+  overflow:hidden;
+}
+
+/* ── PAGE TRACK ── */
+#page-track{
+  position:relative;
+  width:100%;height:100%;
+}
+
+/* ── INDIVIDUAL PAGES ── */
+.page{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  transform:translateX(100%);
+  transition:transform .38s cubic-bezier(.25,.46,.45,.94);
+  will-change:transform;
+  -webkit-overflow-scrolling:touch;
+}
+.page.active{transform:translateX(0);}
+.page.prev{transform:translateX(-100%);}
+
+/* ── NAV BAR ── */
+#nav-bar{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:var(--nav);
+  background:rgba(10,26,20,.97);
+  border-top:1px solid var(--bdd);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;z-index:100;
+}
+.nav-btn{
+  background:none;border:1.5px solid var(--bdd);color:rgba(255,255,255,.6);
+  width:44px;height:36px;border-radius:5px;font-size:16px;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;
+}
+.nav-btn:hover:not(:disabled){border-color:var(--g);color:var(--g);cursor:pointer;}
+.nav-btn:disabled{opacity:.25;cursor:not-allowed;}
+#page-indicator{text-align:center;}
+#pi-text{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:1px;}
+#pi-pname{font-size:10px;color:var(--g);letter-spacing:.5px;margin-top:1px;}
+
+/* ── REUSABLE CONTENT ELEMENTS ── */
+.ptag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:inline-block;}
+.ptag.green{color:var(--g);} .ptag.pink{color:var(--p);} .ptag.white{color:rgba(255,255,255,.4);}
+.phead{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;font-weight:700;line-height:1.2;margin-bottom:12px;letter-spacing:-.01em;}
+.phead.white{color:#fff;}
+.pbody{font-size:14px;line-height:1.82;color:var(--ink);}
+.pbody.muted{color:var(--muted);}
+.space-y p+p{margin-top:12px;}
+.green{color:var(--g);} .pink{color:var(--p);} .yellow{color:var(--y);} .red{color:var(--r);}
+.bold{font-weight:600;}
+
+/* PAGE STYLES */
+.p-cover{background:var(--dark);min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;position:relative;overflow:hidden;}
+.p-content{background:var(--cream);min-height:100%;padding:20px 20px 32px;}
+.p-content.p-dark{background:var(--dark);}
+.p-dark .inline-input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff;}
+.p-dark .inline-input::placeholder{color:rgba(255,255,255,.2);}
+
+.cover-h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(44px,12vw,64px);font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.03em;margin-bottom:16px;}
+.cover-tagline{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:20px;max-width:320px;}
+.cover-progress-wrap{background:rgba(255,255,255,.05);border-radius:6px;padding:12px 14px;}
+.cover-progress-label{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase;}
+.cover-progress-track{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin:6px 0;}\n.cover-progress-fill{height:100%;background:linear-gradient(90deg,var(--g),var(--p));border-radius:2px;width:0%;transition:width .8s ease;}\n\n.inline-input{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius:5px;padding:10px 12px;color:var(--ink);font-family:"DM Sans",sans-serif;font-size:13px;outline:none;transition:border-color .2s;}\n.inline-input::placeholder{color:var(--gray);}\n.inline-input:focus{border-color:var(--g);}\n\n.xp-btn{width:100%;margin-top:12px;background:rgba(6,114,91,.15);color:rgba(255,255,255,.4);border:1.5px solid rgba(6,114,91,.2);padding:13px;border-radius:6px;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.3px;}\n.xp-btn.active{background:var(--g);color:#fff;border-color:var(--g);cursor:pointer;}\n.xp-btn.active:hover{background:var(--gl);}\n.xp-btn.completed{background:var(--gd);color:#fff;border-color:var(--gd);cursor:default;}\n.xp-done{background:rgba(6,114,91,.15);border:1px solid rgba(6,114,91,.25);color:var(--g);padding:10px 12px;border-radius:5px;font-size:13px;font-weight:600;text-align:center;margin-top:10px;}\n\n.cp-ta{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:6px;padding:12px;color:#fff;font-family:"DM Sans",sans-serif;font-size:13px;line-height:1.65;resize:vertical;min-height:90px;outline:none;transition:border-color .2s;margin-top:6px;}\n.cp-ta.small-ta{min-height:60px;}\n.cp-ta:focus{border-color:var(--g);}\n.cp-ta::placeholder{color:rgba(255,255,255,.2);}\n.cp-warn{color:var(--r);font-size:12px;font-weight:600;margin-top:6px;padding:6px 10px;background:rgba(231,76,60,.1);border-radius:4px;}\n\n.v-export{background:var(--g);color:#fff;border:none;padding:14px 22px;border-radius:6px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:.3px;transition:background .2s;width:100%;max-width:300px;margin-top:8px;}\n.v-export:hover{background:var(--gl);}\n\n.xp-toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--dark);color:var(--y);font-family:"Bricolage Grotesque",sans-serif;font-size:16px;font-weight:800;padding:11px 22px;border-radius:6px;border:1.5px solid rgba(255,217,61,.25);opacity:0;transition:all .3s;z-index:9999;pointer-events:none;white-space:nowrap;letter-spacing:.5px;}\n.xp-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}\n\n#saved-ind{position:fixed;bottom:68px;right:12px;background:rgba(6,114,91,.9);color:#fff;font-size:10px;font-weight:600;padding:5px 10px;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9998;letter-spacing:.5px;}\n#saved-ind.show{opacity:1;}\n\n@media(max-width:380px){\n  .phead{font-size:19px;}\n}\n</style>\n</head>\n<body>\n\n<div id="name-screen">\n  <div class="p-name-screen">\n    <div class="ns-logo">UNCODED<br><span>LUCKY</span></div>\n    <div class="ns-subtitle">Blueprint Saintifik · Lucky Girl Syndrome</div>\n    <div class="ns-hr"></div>\n    <div class="ns-label">✦ Character Creation ✦</div>\n    <p class="ns-hint">Siapa pejuang lucky yang akan memulai petualangan ini?</p>\n    <input id="name-input" class="ns-input" type="text" placeholder="Tulis namamu di sini..." maxlength="40" autocomplete="off">\n    <div id="name-warn" class="ns-warn" style="display:none;">Nama tidak boleh kosong, ya! ✨</div>\n    <button class="ns-btn" onclick="startGame()">⚔️ MULAI PETUALANGAN</button>\n    <p class="ns-note">Namamu akan muncul di seluruh game book ini.<br>Data tersimpan di browsermu secara pribadi.</p>\n  </div>\n</div>\n\n<div id="hud" style="display:none;">\n  <div class="hud-title">UNCODED LUCKY</div>\n  <div class="hud-xp" id="hud-xp">0 / 550 XP</div>\n  <div id="hud-bar" style="width:0%;"></div>\n</div>\n\n<div id="gamebook" style="display:none;">\n  <div id="page-track">\n    <div class="page" id="page-1">\n      <div class="p-cover">\n        <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g);margin-bottom:16px;">Blueprint Saintifik · Lucky Girl Syndrome</div>\n        <h1 class="cover-h1">UNCODED<br><span class="pink">LUCKY</span></h1>\n        <p class="cover-tagline">Anti Toxic Positivity untuk Perempuan yang Capek Meragukan Dirinya di Era Semua Orang Tampak Lucky</p>\n        <div style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;">By Maulyya · @emak.loa · 2025</div>\n        <div class="cover-progress-wrap">\n          <div class="cover-progress-label">QUEST PROGRESS: <span id="cover-pct">0%</span></div>\n          <div class="cover-progress-track"><div class="cover-progress-fill" id="cover-fill"></div></div>\n          <div class="cover-progress-label" style="margin-top:4px;">0 / 6 Levels Completed</div>\n        </div>\n        <div style="margin-top:14px;padding:10px 14px;background:rgba(6,114,91,.1);border-radius:5px;display:none;" id="cover-welcome">\n          <span style="font-size:13px;color:rgba(255,255,255,.7);">Selamat datang kembali, <span id="cover-playername" class="green"></span> ✨</span>\n        </div>\n      </div>\n    </div>\n\n    <div class="page" id="page-2">\n      <div class="p-content p-dark">\n        <div class="ptag white">📖 Panduan Game</div>\n        <h2 class="phead white">Kamus Game Book</h2>\n        <p class="pbody muted" style="margin-bottom:18px;">Buat kamu yang belum familiar dengan istilah gaming. Ini kuncinya.</p>\n        <p class="pbody muted" style="text-align:center;font-size:12px;margin:20px 0;">✨ Pilih namamu untuk melanjutkan ✨</p>\n      </div>\n    </div>\n\n    <div class="page" id="page-3">\n      <div class="p-content p-dark">\n        <div class="ptag pink">⚠️ Misi Sebelum Mulai</div>\n        <h2 class="phead white" id="p3-title">Aku harus jujur sama kamu, <span class="pink" id="p3-name">Pejuang</span>.</h2>\n        <div class="pbody muted space-y">\n          <p>Apapun cita-citamu — mau dapat beasiswa sekali take, mau berkeliling dunia, dapat uang miliaran — itu tidak akan kamu dapatkan kalau kamu belum punya fondasi yang kuat dari dalam dirimu sendiri.</p>\n          <p>Game Book ini ada untuk membuktikan itu kepadamu, dengan cara yang bisa kamu rasakan, bukan hanya yang bisa kamu baca.</p>\n        </div>\n      </div>\n    </div>\n\n    <div class="page" id="page-4">\n      <div class="p-content p-dark">\n        <div class="ptag green">Halaman 1 · Quest Introduction</div>\n        <h2 class="phead white">Mari Kita Mulai</h2>\n        <div class=\"pbody muted space-y\">\n          <p>Ini adalah gamebook interaktif yang dirancang untuk membantumu menemukan \"lucky code\" yang sudah ada di dalam dirimu.</p>\n          <p>Setiap level akan membukamu pada pemahaman baru tentang dirimu. Setiap checkpoint adalah tempat kamu menulis dan merefleksikan perjalananmu.</p>\n          <p class=\"green bold\">Total waktu: 90–120 menit. Bisa dicicil kapan saja.</p>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"page\" id=\"page-5\">\n      <div class=\"p-content p-dark\">\n        <div class=\"ptag green\">🎮 Level Pertama</div>\n        <h2 class=\"phead white\">Bersiaplah untuk Petualangan</h2>\n        <p class=\"pbody muted\">Game ini akan:\n          <br>✓ Membuatmu jujur pada dirimu\n          <br>✓ Membantumu memahami \"bug\" yang sudah berjalan\n          <br>✓ Mengajarkan cara \"install\" ulang keyakinanmu\n        </p>\n        <div class=\"cp-ta\" id=\"cp1-text\" placeholder=\"Mulai dengan menuliskan namamu untuk ketenangan hati...\"></div>\n        <button class=\"xp-btn\" onclick=\"tryCompleteLevel(1,'cp1-text','xp-btn-1','warn-cp1')\" id=\"xp-btn-1\">\n          ✓ Mulai Perjalanan · +50 XP\n        </button>\n        <div id=\"xp-done-1\" class=\"xp-done\" style=\"display:none;\">🎉 Level 1 Unlocked!</div>\n      </div>\n    </div>\n\n    <div class=\"page\" id=\"page-6\">\n      <div class=\"p-content p-dark\">\n        <div class=\"ptag green\">📚 Tentang Penulis</div>\n        <h2 class=\"phead white\">Dibuat dengan 💚</h2>\n        <p class=\"pbody muted\">Gamebook ini adalah karya cinta dari @emak.loa (Maulyya), seorang Learning Experience Designer yang percaya bahwa setiap perempuan punya \"lucky code\" yang menunggu untuk diaktifkan.</p>\n        <p class=\"pbody muted\" style=\"margin-top:12px;\">Download file ini dan bagikan ke teman-temanmu yang juga butuh percaya bahwa mereka layak mendapatkan yang mereka inginkan.</p>\n      </div>\n    </div>\n\n    <div class=\"page\" id=\"page-7\">\n      <div class=\"p-cover\">\n        <div style=\"font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g);margin-bottom:16px;\">✨ Epilogue</div>\n        <h1 class=\"cover-h1\" style=\"color:#fff;font-size:clamp(32px,8vw,48px);\">Kamu Sudah<br><span class=\"pink\">UNCODED</span></h1>\n        <p class=\"cover-tagline\">Langkah pertama sudah selesai. Sekarang, terserah padamu untuk mempercayai apa yang sudah kamu pelajari di sini.</p>\n        <button class=\"v-export\" onclick=\"exportAnswers()\">💾 Download Jawabanku</button>\n      </div>\n    </div>\n  </div>\n</div>\n\n<div id=\"nav-bar\" style=\"display:none;\">\n  <button class=\"nav-btn\" id=\"btn-prev\" onclick=\"goPage(currentPage-1)\">&#8592;</button>\n  <div id=\"page-indicator\">\n    <div id=\"pi-text\">Halaman 1 dari 7</div>\n    <div id=\"pi-pname\"></div>\n  </div>\n  <button class=\"nav-btn\" id=\"btn-next\" onclick=\"goPage(currentPage+1)\">&#8594;</button>\n</div>\n\n<div id=\"saved-ind\">✓ Tersimpan</div>\n\n<script>\nvar TOTAL = 7;\nvar SAVE_KEY = 'ul_gamebook_v2';\nvar currentPage = 1;\nvar playerName = '';\nvar xpEarned = {};\nvar totalXP = 0;\nvar XP_MAP = {1:50, 2:75, 3:100, 4:150, 5:125, 6:50};\n\nfunction startGame() {\n  var n = document.getElementById('name-input').value.trim();\n  if (!n) {\n    document.getElementById('name-warn').style.display = 'block';\n    document.getElementById('name-input').focus();\n    return;\n  }\n  playerName = n;\n  document.getElementById('name-screen').style.display = 'none';\n  document.getElementById('hud').style.display = 'flex';\n  document.getElementById('gamebook').style.display = 'block';\n  document.getElementById('nav-bar').style.display = 'flex';\n  updatePlayerName();\n  loadProgress();\n  goPage(1, true);\n  saveProgress();\n}\n\nfunction goPage(idx, instant) {\n  if (idx < 1 || idx > TOTAL) return;\n  var prev = document.getElementById('page-' + currentPage);\n  var next = document.getElementById('page-' + idx);\n  if (!next) return;\n\n  if (prev && prev !== next) {\n    if (instant) {\n      prev.style.transition = 'none';\n    }\n    prev.classList.remove('active');\n    if (idx > currentPage) {\n      prev.classList.add('prev');\n    }\n  }\n\n  if (instant) {\n    next.style.transition = 'none';\n    next.style.transform = 'translateX(0)';\n    next.classList.add('active');\n    setTimeout(function() { next.style.transition = ''; }, 50);\n  } else {\n    next.style.transform = idx > currentPage ? 'translateX(100%)' : 'translateX(-100%)';\n    next.style.transition = 'none';\n    next.classList.add('active');\n    void next.offsetWidth;\n    next.style.transition = 'transform .38s cubic-bezier(.25,.46,.45,.94)';\n    next.style.transform = 'translateX(0)';\n  }\n\n  next.scrollTop = 0;\n  currentPage = idx;\n  updateNav();\n  updateNameRefs();\n  updateCoverProgress();\n  if (idx > 1) saveProgress();\n}\n\nfunction updateNav() {\n  var prevBtn = document.getElementById('btn-prev');\n  var nextBtn = document.getElementById('btn-next');\n  \n  if (prevBtn) prevBtn.disabled = (currentPage <= 1);\n  if (nextBtn) nextBtn.disabled = (currentPage >= TOTAL);\n  \n  document.getElementById('pi-text').textContent = 'Halaman ' + currentPage + ' dari ' + TOTAL;\n  document.getElementById('pi-pname').textContent = playerName ? '⚔ ' + playerName : '';\n}\n\nfunction updatePlayerName() {\n  var el = document.getElementById('p3-name');\n  if (el) el.textContent = playerName || 'Pejuang';\n  var cw = document.getElementById('cover-welcome');\n  var cp = document.getElementById('cover-playername');\n  if (cw && cp) {\n    if (playerName) {\n      cw.style.display = 'block';\n      cp.textContent = playerName;\n    }\n  }\n  document.getElementById('pi-pname').textContent = playerName ? '⚔ ' + playerName : '';\n}\n\nfunction updateNameRefs() {\n  updatePlayerName();\n}\n\nfunction updateCoverProgress() {\n  var pct = totalXP / 550 * 100;\n  var fill = document.getElementById('cover-fill');\n  var bar = document.getElementById('hud-bar');\n  if (fill) fill.style.width = pct + '%';\n  if (bar) bar.style.width = pct + '%';\n  var el = document.getElementById('cover-pct');\n  if (el) el.textContent = Math.round(pct) + '%';\n  document.getElementById('hud-xp').textContent = totalXP + ' / 550 XP';\n}\n\nfunction activateXpBtn(lvl) {\n  var btn = document.getElementById('xp-btn-' + lvl);\n  if (btn && !xpEarned[lvl]) {\n    btn.classList.add('active');\n  }\n}\n\nfunction tryCompleteLevel(lvl, textareaId, btnId, warnId) {\n  if (xpEarned[lvl]) return;\n\n  var ta = textareaId ? document.getElementById(textareaId) : null;\n  var warn = document.getElementById(warnId);\n\n  var hasContent = ta ? ta.value.trim().length > 2 : true;\n\n  if (!hasContent) {\n    if (warn) warn.style.display = 'block';\n    if (ta) {\n      ta.style.borderColor = 'var(--r)';\n      ta.focus();\n      setTimeout(function() { ta.style.borderColor = ''; }, 2500);\n    }\n    if (warn) setTimeout(function() { warn.style.display = 'none'; }, 3000);\n    return;\n  }\n\n  if (warn) warn.style.display = 'none';\n  completeLevel(lvl, document.getElementById(btnId));\n}\n\nfunction completeLevel(lvl, btn) {\n  if (xpEarned[lvl]) return;\n  xpEarned[lvl] = true;\n  var xp = XP_MAP[lvl] || 50;\n  totalXP += xp;\n\n  if (btn) {\n    btn.classList.remove('active');\n    btn.classList.add('completed');\n    btn.textContent = '✓ TERSIMPAN · +' + xp + ' XP';\n    btn.disabled = true;\n  }\n\n  var done = document.getElementById('xp-done-' + lvl);\n  if (done) done.style.display = 'block';\n\n  updateCoverProgress();\n  showXPToast('+' + xp + ' XP diperoleh! 🌟');\n  saveProgress();\n\n  setTimeout(function() {\n    if (currentPage < TOTAL) goPage(currentPage + 1);\n  }, 1400);\n}\n\nfunction showXPToast(msg) {\n  var t = document.createElement('div');\n  t.className = 'xp-toast';\n  t.textContent = msg;\n  document.body.appendChild(t);\n  setTimeout(function() { t.classList.add('show'); }, 10);\n  setTimeout(function() {\n    t.classList.remove('show');\n    setTimeout(function() { t.remove(); }, 350);\n  }, 2500);\n}\n\nfunction showSaved() {\n  var s = document.getElementById('saved-ind');\n  s.classList.add('show');\n  setTimeout(function() { s.classList.remove('show'); }, 1500);\n}\n\nfunction buildSaveData() {\n  return {\n    name: playerName,\n    page: currentPage,\n    xpEarned: xpEarned,\n    totalXP: totalXP,\n    textareas: {}\n  };\n}\n\nfunction saveProgress() {\n  try {\n    localStorage.setItem(SAVE_KEY, JSON.stringify(buildSaveData()));\n    showSaved();\n  } catch(e) { console.warn('Save error',e); }\n}\n\nfunction autoSave() {\n  clearTimeout(window._saveTimer);\n  window._saveTimer = setTimeout(saveProgress, 800);\n}\n\nfunction loadProgress() {\n  try {\n    var raw = localStorage.getItem(SAVE_KEY);\n    if (!raw) return;\n    var d = JSON.parse(raw);\n\n    if (d.name) playerName = d.name;\n    xpEarned = d.xpEarned || {};\n    totalXP = d.totalXP || 0;\n\n    Object.keys(xpEarned).forEach(function(lvl) {\n      if (!xpEarned[lvl]) return;\n      var btn = document.getElementById('xp-btn-' + lvl);\n      if (btn) {\n        btn.classList.remove('active');\n        btn.classList.add('completed');\n        btn.disabled = true;\n      }\n      var done = document.getElementById('xp-done-' + lvl);\n      if (done) done.style.display = 'block';\n    });\n\n    updateCoverProgress();\n    updatePlayerName();\n  } catch(e) { console.warn('Load error',e); }\n}\n\nfunction exportAnswers() {\n  var lines = [];\n  var d = new Date().toLocaleDateString('id-ID');\n  lines.push('UNCODED LUCKY — Jawabanku');\n  lines.push('Pejuang: ' + (playerName || 'Anonim'));\n  lines.push('Diekspor: ' + d);\n  lines.push('Total XP: ' + totalXP + ' / 550');\n  lines.push('');\n  lines.push('═══════════════════════════════════════');\n  lines.push('File ini adalah hak pribadi dari: ' + (playerName || 'pembaca') + '.');\n  lines.push('© 2025 Maulyya · @emak.loa');\n\n  var blob = new Blob([lines.join('\\n')], {type:'text/plain;charset=utf-8'});\n  var url = URL.createObjectURL(blob);\n  var a = document.createElement('a');\n  a.href = url;\n  a.download = 'uncoded-lucky-' + (playerName||'jawaban').replace(/\\s+/g,'-').toLowerCase() + '.txt';\n  document.body.appendChild(a);\n  a.click();\n  document.body.removeChild(a);\n  URL.revokeObjectURL(url);\n}\n\ndocument.addEventListener('input', function(e) {\n  var tag = e.target.tagName;\n  if (tag === 'TEXTAREA' || (tag === 'INPUT' && e.target.type === 'text')) {\n    autoSave();\n  }\n});\n\ndocument.addEventListener('keydown', function(e) {\n  if (e.key === 'ArrowRight') goPage(currentPage + 1);\n  else if (e.key === 'ArrowLeft') goPage(currentPage - 1);\n});\n\nvar nameInput = document.getElementById('name-input');\nif (nameInput) {\n  nameInput.addEventListener('keydown', function(e) {\n    if (e.key === 'Enter') startGame();\n  });\n}\n\n(function() {\n  try {\n    var raw = localStorage.getItem(SAVE_KEY);\n    if (raw) {\n      var d = JSON.parse(raw);\n      if (d.name) {\n        document.getElementById('name-input').value = d.name;\n      }\n    }\n  } catch(e) {}\n})();\n</script>\n</body>\n</html>
